@@ -361,6 +361,10 @@ else ifeq ($(platform), libnx)
 else ifeq ($(platform), emscripten)
    TARGET := $(TARGET_NAME)_libretro_$(platform).bc
    STATIC_LINKING = 1
+   ifneq ($(pthread),0)
+     CFLAGS += -pthread
+     CXXFLAGS += -pthread
+   endif
 
 # RS90
 else ifeq ($(platform), rs90)
